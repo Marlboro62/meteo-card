@@ -2,7 +2,7 @@
   "name": "meteo-card",
   "private": true,
   "description": "Construction de la Carte Météo : dist/meteo-card.js et dist/meteo-card-maps.js (Leaflet, MapLibre GL et leurs styles, sans CDN)",
-  "license": "MIT",
+  "license": "AGPL-3.0",
   "scripts": {
     "build": "node build.mjs"
   },
