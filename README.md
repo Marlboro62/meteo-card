@@ -835,3 +835,6 @@ La licence AGPL-3.0 autorise à copier, modifier et redistribuer le code, à con
 
 Une correction ou une idée ? Les **pull requests** et les **issues** sont les bienvenues ici :
 elles profitent à tous les utilisateurs.
+
+Les licences des éléments tiers (SunCalc, icônes météo, photos) sont rappelées dans [NOTICE.md](NOTICE.md).
+
