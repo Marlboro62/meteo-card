@@ -808,7 +808,7 @@ Questions et problèmes : uniquement via les [issues GitHub](https://github.com/
 
 ## Licence
 
-MIT. Inspirée des cartes « [Dashboard météo all inclusive V2](https://forum.hacf.fr/t/dashboard-meteo-all-inclusive-v2-maj-02-08-23/25804) » ([@WarC0zes](https://forum.hacf.fr/u/warc0zes/summary)). Calculs du soleil et de la lune d'après SunCalc (Vladimir Agafonkin, licence BSD-2).
+AGPL-3.0 (versions publiées avant le 12/12/2026 : MIT). Inspirée des cartes « [Dashboard météo all inclusive V2](https://forum.hacf.fr/t/dashboard-meteo-all-inclusive-v2-maj-02-08-23/25804) » ([@WarC0zes](https://forum.hacf.fr/u/warc0zes/summary)). Calculs du soleil et de la lune d'après SunCalc (Vladimir Agafonkin, licence BSD-2).
 
 Icônes météo animées et statiques : [amCharts](https://www.amcharts.com/free-animated-svg-weather-icons/), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), dans la version de la [carte Météo-France de HACF](https://github.com/hacf-fr/lovelace-meteofrance-weather-card) (MIT).
 
@@ -818,14 +818,14 @@ Photo de lune pour l'option `moon_image` : la pleine lune de la photo « [Séque
 
 Photo de la Terre pour l'option `earth_image` : « [Terre](https://www.pexels.com/fr-fr/photo/terre-30596274/) » de **Zelch Csaba**, sur Pexels ([licence Pexels](https://www.pexels.com/fr-fr/license/)). Un grand merci à Zelch Csaba pour cette image !
 
-Ces deux photos, recadrées et détourées, sont fournies dans le dossier [`photos/`](https://github.com/Marlboro62/meteo-card/blob/main/photos/) sous la [licence Pexels](https://www.pexels.com/fr-fr/license/) (et non sous la licence MIT du code) : elles peuvent être utilisées et modifiées librement, mais pas revendues telles quelles.
+Ces deux photos, recadrées et détourées, sont fournies dans le dossier [`photos/`](https://github.com/Marlboro62/meteo-card/blob/main/photos/) sous la [licence Pexels](https://www.pexels.com/fr-fr/license/) (et non sous la licence AGPL-3.0 du code) : elles peuvent être utilisées et modifiées librement, mais pas revendues telles quelles.
 
 ## Nom du projet et forks
 
 Ce dépôt est la seule source officielle de **Carte Météo** (releases, HACS, support),
 maintenu par [Marlboro62](https://github.com/Marlboro62).
 
-La licence MIT autorise à copier, modifier et redistribuer le code. Si vous publiez une version modifiée :
+La licence AGPL-3.0 autorise à copier, modifier et redistribuer le code, à condition de rester sous AGPL-3.0, de publier le code source de la version modifiée (y compris pour un service accessible par le réseau) et de conserver les mentions de copyright. Si vous publiez une version modifiée :
 
 - gardez les mentions de copyright du fichier [`LICENSE`](https://github.com/Marlboro62/meteo-card/blob/main/LICENSE) (© Marlboro62) ;
 - **donnez-lui un autre nom** et d'autres types de carte (`custom:meteo-card` et `custom:meteo-…-card` sont ceux de ce dépôt) :
