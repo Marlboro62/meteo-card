@@ -29,7 +29,7 @@
  */
 
 (() => {
-const CARD_VERSION = "3.30.1";
+const CARD_VERSION = "3.30.2";
 
 /* ------------------------------------------------------------- affichage */
 
@@ -3207,10 +3207,27 @@ class MeteoEcowattCard extends MeteoBase {
     return 5;
   }
 
-  /** Jours EcoWatt : capteurs ecowatt_j0, j1, j2 de MyElectricalData (heure par heure), sinon RTE EcoWatt (HACS) au jour. */
+  /** Jours EcoWatt : capteurs ecowatt_j0, j1, j2 de MyElectricalData (heure par heure), sinon le capteur de l'app
+   *  Linky TIC (attribut jours, heure par heure), sinon RTE EcoWatt (HACS) au jour. */
   _days() {
     const st = this._hass.states, ids = Object.keys(st);
     const days = [];
+    // app Linky TIC : un seul capteur, dont l'attribut jours donne chaque jour ({jour, niveau, heures, message})
+    const hasJours = (id) => Array.isArray(st[id]?.attributes?.jours);
+    const own = (this._config.entities || [])[0];
+    const tic = hasJours(own) ? own : hasJours("sensor.linky_tic_ecowatt_aujourd_hui") ? "sensor.linky_tic_ecowatt_aujourd_hui"
+      : ids.find((x) => x.startsWith("sensor.") && /ecowatt/.test(x) && hasJours(x));
+    if (tic && !ids.some((x) => /^sensor\..*ecowatt_j0$/.test(x) && st[x] && x !== tic)) {
+      const now = new Date();
+      const key = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      for (const n of [0, 1, 2]) {
+        const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + n);
+        const j = st[tic].attributes.jours.find((x) => x && String(x.jour).slice(0, 10) === key(date));
+        if (!j) continue;
+        days.push({ n, id: tic, level: num(j.niveau), hours: Array.isArray(j.heures) ? j.heures.slice(0, 24).map(num) : null, message: j.message || "", date, tic: true });
+      }
+      if (days.length) return days;
+    }
     for (const n of [0, 1, 2]) {
       const id = (this._config.entities || [])[n] || ids.find((x) => new RegExp(`^sensor\\..*ecowatt_j${n}$`).test(x));
       const s = st[id];
@@ -3253,7 +3270,7 @@ class MeteoEcowattCard extends MeteoBase {
     const head = this._head(c.icon || "mdi:transmission-tower", today ? (EW_DAY[today.level] || EW_DAY[1])[1] : "#1d93e3", c.title || "EcoWatt",
       today ? `Signal de RTE · aujourd'hui : ${(EW_DAY[today.level] || ["Inconnu"])[0].toLowerCase()}` : "");
     if (!days.length) {
-      this._card(head + `<div class="empty"><b>Aucun signal EcoWatt</b><span>Activez l'export Home Assistant de MyElectricalData (capteurs ecowatt_j0 à j2), ou installez l'intégration RTE EcoWatt (HACS).</span></div>`);
+      this._card(head + `<div class="empty"><b>Aucun signal EcoWatt</b><span>Activez l'export Home Assistant de MyElectricalData (capteurs ecowatt_j0 à j2), installez l'app Linky TIC (sensor.linky_tic_ecowatt_aujourd_hui) ou l'intégration RTE EcoWatt (HACS).</span></div>`);
       return;
     }
     const sel = days.find((d) => d.n === this._day) || today || days[0];
@@ -3288,7 +3305,7 @@ class MeteoEcowattCard extends MeteoBase {
     const legend = `<div class="bm-leg ew-lg">${EW_HOUR.map(([l, col]) => `<span><i style="background:${col}"></i>${l}</span>`).join("")}</div>`;
     const msg = sel.message && !/^\s*$/.test(sel.message) ? `<div class="fc-empty ew-msg">${esc(sel.message)}</div>` : "";
     this._card(head + `<div class="ew-top">${map}<div class="ew-dt">${detail}</div></div>` + `<div class="ew-ds">${rows}</div>${ticks}${legend}${msg}`
-      + `<div class="qk-src">Source : RTE EcoWatt${days[0]?.hours ? " (MyElectricalData)" : ""}. Cliquez sur un jour ou une heure.</div>`);
+      + `<div class="qk-src">Source : RTE EcoWatt${days[0]?.tic ? " (Linky TIC)" : days[0]?.hours ? " (MyElectricalData)" : ""}. Cliquez sur un jour ou une heure.</div>`);
   }
 }
 
@@ -4890,7 +4907,7 @@ const ECOWATT_SCHEMA = [
 ];
 const ECOWATT_LABELS = {
   title: "Titre (EcoWatt par défaut)",
-  entities: "Capteurs d'aujourd'hui, demain et après-demain (vide = ecowatt_j0, j1, j2 détectés)",
+  entities: "Capteurs d'aujourd'hui, demain et après-demain (vide = ecowatt_j0, j1, j2 ou capteur Linky TIC détectés)",
   show_map: "Carte de France à la couleur du jour choisi",
   show_home: "Votre maison sur la carte de France",
   theme: "Couleurs de la carte",

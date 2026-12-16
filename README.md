@@ -52,7 +52,7 @@ Cartes Lovelace pour Home Assistant, **en français**, toutes dans un seul fichi
 | **Soleil et lune** | `custom:meteo-astro-card` | **Course du soleil** (boussole, aube, lever, midi, coucher, crépuscule, durée du jour), **lune** (lever, coucher, éclairement, fenêtre des phases), cycles, **étoiles filantes**, **activité solaire et aurores** (indice Kp, éruptions) et **pollens** |
 | **Air, pollens et eau** | `custom:meteo-air-card` | **Qualité de l'air** et polluants (Atmo France), **pollens** avec niveau et concentration, **vigilance sécheresse** (VigiEau) |
 | **Bolides** | `custom:meteo-bolides-card` | **Carte du monde interactive** des bolides (grosses météorites) détectés par la NASA : zoom, bulle au clic, filtres par période et énergie, le plus récent, le plus proche et le plus puissant |
-| **EcoWatt** | `custom:meteo-ecowatt-card` | **Risque de coupures d'électricité** : signal EcoWatt de RTE aujourd'hui, demain et après-demain, **heure par heure** (cases cliquables), avec la France à la couleur du jour choisi (MyElectricalData ou RTE EcoWatt) |
+| **EcoWatt** | `custom:meteo-ecowatt-card` | **Risque de coupures d'électricité** : signal EcoWatt de RTE aujourd'hui, demain et après-demain, **heure par heure** (cases cliquables), avec la France à la couleur du jour choisi (MyElectricalData, app Linky TIC ou RTE EcoWatt) |
 | **Canada** | `custom:meteo-canada-card` | **Environnement Canada** : **alertes** (avertissements, veilles, avis, bulletins) avec leur couleur et leur heure de fin, **refroidissement éolien** et **humidex** avec le risque, **cote air santé (CAS)**, **indice UV**, détails et prévision du jour |
 | **Crues et rivières** | `custom:meteo-crues-card` | **Hauteur et débit des rivières** proches avec leur **tendance sur 24 h** (courbe, hausse ou baisse), **vigilance crues** du département et **carte interactive** des stations (sans intégration grâce à Hub'Eau, ou avec les intégrations Vigicrues ou Hub'Eau) |
 | **Feux de forêt** | `custom:meteo-feux-card` | **Feux détectés par satellite** autour de chez vous (NASA FIRMS) : boussole et **carte interactive**, distance et direction, intensité, ville la plus proche, **fumée vers vous ou non**, prochain passage d'un satellite |
@@ -493,7 +493,7 @@ Le signal **EcoWatt** de RTE prévient des tensions sur le réseau électrique e
 - **Heures de production décarbonée** (vert foncé) : les meilleurs moments pour lancer les gros appareils.
 - **Message de RTE** quand il y en a un.
 
-Les capteurs `sensor.myelectricaldata_ecowatt_j0`, `_j1` et `_j2` de l'export Home Assistant de MyElectricalData sont trouvés tout seuls ; l'intégration RTE EcoWatt (HACS) donne le niveau par jour, sans la frise horaire.
+Les capteurs `sensor.myelectricaldata_ecowatt_j0`, `_j1` et `_j2` de l'export Home Assistant de MyElectricalData sont trouvés tout seuls, comme le capteur `sensor.linky_tic_ecowatt_aujourd_hui` de l'app Linky TIC (aujourd'hui, demain et après-demain heure par heure, lus dans son attribut `jours`) ; l'intégration RTE EcoWatt (HACS) donne le niveau par jour, sans la frise horaire.
 
 | Option | Rôle | Défaut |
 | --- | --- | --- |
