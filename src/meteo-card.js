@@ -29,7 +29,7 @@
  */
 
 (() => {
-const CARD_VERSION = "3.30.2";
+const CARD_VERSION = "3.30.3";
 
 /* ------------------------------------------------------------- affichage */
 
@@ -4418,7 +4418,7 @@ ha-card.glow .f-lo { color: var(--med-blue); }
 .nh-n { min-width: 64px; flex: 0 1 auto; }
 .nh .title, .nh .sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nh .pill { flex: none; }
-@container (max-width: 470px) { .nh { flex-wrap: wrap; } .nh .n-t { font-size: 2.8rem; } .nh .n-ic { --mdc-icon-size: 50px; } }
+@container (max-width: 470px) { .nh { flex-wrap: wrap; } .nh-m { flex: 1 1 auto; } .nh .n-t { font-size: 2.8rem; } .nh .n-ic { --mdc-icon-size: 50px; } }
 .nh .n-ic { --mdc-icon-size: 54px; }
 .nh .title { font-size: 1.3rem; }
 .nh .sub { font-size: .9rem; }
