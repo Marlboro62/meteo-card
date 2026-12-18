@@ -29,7 +29,7 @@
  */
 
 (() => {
-const CARD_VERSION = "4.0.0";
+const CARD_VERSION = "4.0.1";
 
 /* ------------------------------------------------------------- affichage */
 
@@ -2853,7 +2853,7 @@ class MeteoFeuxCard extends MeteoBase {
     const head = this._head(c.icon || "mdi:fire", n ? "#ff4d00" : "#5fcf8a", c.title || "Feux de forêt",
       !fires.length && !firms.length ? "" : n ? `${fmt(n)} feu${n > 1 ? "x" : ""} détecté${n > 1 ? "s" : ""} par satellite` : "Aucun feu détecté autour de chez vous");
     if (!fires.length && !firms.length) {
-      this._card(head + `<div class="empty"><b>Aucune donnée de feux</b><span>Installez l'intégration NASA FIRMS Wildfire Monitor (HACS) avec une clé gratuite de la NASA, puis choisissez le rayon à surveiller.</span></div>`);
+      this._card(head + `<div class="empty"><b>Aucune donnée de feux</b><span>Installez l'intégration NASA FIRMS Wildfire Monitor (Marketplace) avec une clé gratuite de la NASA, puis choisissez le rayon à surveiller.</span></div>`);
       if (this._keep) this._keep.innerHTML = "";
       this._map = null;
       return;
@@ -3116,7 +3116,7 @@ class MeteoCruesCard extends MeteoBase {
     if (!list.length) {
       const loading = !ents.length && c.direct !== false && home && !this._dataAt;
       body += loading ? `<div class="empty"><b>Chargement…</b></div>` : `<div class="empty"><b>${this._failed ? "Données des rivières inaccessibles" : "Aucune station de mesure à proximité"}</b><span>${this._failed
-        ? "Le navigateur n'a pas pu lire Hub'Eau. Installez l'intégration Vigicrues ou Hub'Eau (HACS) et choisissez vos stations."
+        ? "Le navigateur n'a pas pu lire Hub'Eau. Installez l'intégration Vigicrues ou Hub'Eau (Marketplace) et choisissez vos stations."
         : `Aucune station Vigicrues à moins de ${fmt(Number(c.radius) || 25)} km. Agrandissez le rayon, ou indiquez vos stations (option stations, ou intégration Vigicrues ou Hub'Eau).`}</span></div>`;
       this._card(body);
       if (this._keep) { this._keep.innerHTML = ""; this._map = null; }
@@ -3209,7 +3209,7 @@ class MeteoEcowattCard extends MeteoBase {
   }
 
   /** Jours EcoWatt : capteurs ecowatt_j0, j1, j2 de MyElectricalData (heure par heure), sinon le capteur de l'app
-   *  Linky TIC (attribut jours, heure par heure), sinon RTE EcoWatt (HACS) au jour. */
+   *  Linky TIC (attribut jours, heure par heure), sinon RTE EcoWatt (Marketplace) au jour. */
   _days() {
     const st = this._hass.states, ids = Object.keys(st);
     const days = [];
@@ -3242,7 +3242,7 @@ class MeteoEcowattCard extends MeteoBase {
       const date = a.date ? new Date(`${a.date}T00:00`) : new Date(Date.now() + n * DAYMS);
       days.push({ n, id, level: num(s.state), hours, message: a.message || "", date });
     }
-    // intégration RTE EcoWatt (HACS) : niveau par jour (level_code), sans détail horaire
+    // intégration RTE EcoWatt (Marketplace) : niveau par jour (level_code), sans détail horaire
     if (!days.length) {
       for (const id of ids.filter((x) => x.startsWith("sensor.") && /ecowatt/.test(x) && st[x].attributes?.level_code !== undefined && !/hours?|heure|now|maintenant/.test(x))) {
         const m = /(\d+)_?days?|j(\d)/.exec(id), n = m ? Number(m[1] ?? m[2]) : 0;
@@ -3271,7 +3271,7 @@ class MeteoEcowattCard extends MeteoBase {
     const head = this._head(c.icon || "mdi:transmission-tower", today ? (EW_DAY[today.level] || EW_DAY[1])[1] : "#1d93e3", c.title || "EcoWatt",
       today ? `Signal de RTE · aujourd'hui : ${(EW_DAY[today.level] || ["Inconnu"])[0].toLowerCase()}` : "");
     if (!days.length) {
-      this._card(head + `<div class="empty"><b>Aucun signal EcoWatt</b><span>Activez l'export Home Assistant de MyElectricalData (capteurs ecowatt_j0 à j2), installez l'app Linky TIC (sensor.linky_tic_ecowatt_aujourd_hui) ou l'intégration RTE EcoWatt (HACS).</span></div>`);
+      this._card(head + `<div class="empty"><b>Aucun signal EcoWatt</b><span>Activez l'export Home Assistant de MyElectricalData (capteurs ecowatt_j0 à j2), installez l'app Linky TIC (sensor.linky_tic_ecowatt_aujourd_hui) ou l'intégration RTE EcoWatt (Marketplace).</span></div>`);
       return;
     }
     const sel = days.find((d) => d.n === this._day) || today || days[0];
