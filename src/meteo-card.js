@@ -29,7 +29,7 @@
  */
 
 (() => {
-const CARD_VERSION = "3.30.3";
+const CARD_VERSION = "4.0.0";
 
 /* ------------------------------------------------------------- affichage */
 
@@ -433,6 +433,7 @@ const DEFAULTS = {
   show_rain_hour: true,
   show_stats: true,
   show_alert: true,
+  show_alert_badge: true,
   show_forecast: true,
   show_sky: true,
   sky_tap: "popup",
@@ -1089,7 +1090,7 @@ class MeteoCard extends MeteoBase {
     const t = num(a.temperature);
     const today = this._today();
     const vg = this._vg(al, ent);
-    const pill = vg && c.show_alert !== false ? this._pill(vg) : "";
+    const pill = vg && c.show_alert !== false && c.show_alert_badge !== false ? this._pill(vg) : "";
     return `<header class="nh"><div class="nh-m" ${this._nowTap(ent)}>
       ${this._wicon(w.state, new Date(), "n-ic", true, `<ha-icon class="n-ic" icon="${esc(icon)}" style="color:${safeColor(color)}"></ha-icon>`)}
       <div class="nh-n"><div class="title">${esc(city.name || c.title || "Météo")}</div><div class="sub">${esc(label)}</div></div>
@@ -1245,7 +1246,7 @@ class MeteoCard extends MeteoBase {
     const title = city.name || c.title || "Météo";
     const sub = label;
     const vg = this._vg(al, ent);
-    const pill = vg && c.show_alert !== false ? this._pill(vg) : "";
+    const pill = vg && c.show_alert !== false && c.show_alert_badge !== false ? this._pill(vg) : "";
     // icône de titre fixe, comme les autres cartes (la condition du moment reste sur la grande icône)
     return `<header>
       <div class="brand"><ha-icon class="b-ic" icon="${esc(c.icon || "mdi:weather-partly-cloudy")}" style="color:var(--med-accent, var(--med-blue))"></ha-icon>
@@ -4631,6 +4632,7 @@ const SCHEMA = [
   { name: "show_rain_hour", selector: { boolean: {} } },
   { name: "rain_rate", selector: { entity: { domain: "sensor" } } },
   { name: "show_alert", selector: { boolean: {} } },
+  { name: "show_alert_badge", selector: { boolean: {} } },
   { name: "show_forecast", selector: { boolean: {} } },
   { name: "show_sky", selector: { boolean: {} } },
   { name: "layout", selector: { select: { mode: "dropdown", options: [
@@ -4675,6 +4677,7 @@ const LABELS = {
   show_rain_hour: "Pluie dans l'heure (Météo-France)",
   rain_rate: "Intensité de pluie mesurée, en mm/h (station météo, première ville)",
   show_alert: "Vigilance (Météo-France) ou alertes (Environnement Canada)",
+  show_alert_badge: "Pastille de vigilance dans l'en-tête",
   show_forecast: "Prévisions",
   show_sky: "Soleil (lever, coucher), saison, lune et zodiaque",
   layout: "Présentation",
