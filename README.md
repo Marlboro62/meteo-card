@@ -32,7 +32,6 @@
 # Carte Météo
 
 [![Release](https://img.shields.io/github/v/release/Marlboro62/meteo-card)](https://github.com/Marlboro62/meteo-card/releases)
-[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://hacs.xyz/)
 [![Marketplace Default](https://img.shields.io/badge/Marketplace-Default-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![Licence](https://img.shields.io/github/license/Marlboro62/meteo-card)](LICENSE)
 [![Home Assistant 2024.4+](https://img.shields.io/badge/Home%20Assistant-2024.4%2B-41BDF5.svg)](https://www.home-assistant.io/)
@@ -102,7 +101,7 @@ Elles ont le même style que la [Carte Enedis Linky New](https://github.com/Marl
 
 ## Remplacer une vue météo « à rallonge »
 
-Une vue météo classique empile une quinzaine de cartes HACS : stack-in-card, tabbed-card, card-mod, meteofrance-weather-card, compass-card, tempometer-gauge-card, rain-gauge-card, uv-index-card, sun-card, button-card, bar-card, auto-entities, popup-card…
+Une vue météo classique empile une quinzaine de cartes du Marketplace : stack-in-card, tabbed-card, card-mod, meteofrance-weather-card, compass-card, tempometer-gauge-card, rain-gauge-card, uv-index-card, sun-card, button-card, bar-card, auto-entities, popup-card…
 
 Ces cartes font la même chose avec **une seule ressource**, sans CSS à maintenir ni image de phases de lune à positionner à la main. La vue complète est prête dans [`exemples/vue-meteo.yaml`](https://github.com/Marlboro62/meteo-card/blob/main/exemples/vue-meteo.yaml).
 
@@ -198,14 +197,14 @@ Ces cartes font la même chose avec **une seule ressource**, sans CSS à mainten
 
 ## Installation
 
-### Avec HACS (recommandé)
+### Avec le Marketplace (recommandé)
 
-1. Dans HACS, cherchez **Carte Météo** et installez-la.
+1. Dans le **Marketplace** de Home Assistant (HACS avant la 2026.11), cherchez **Carte Météo** et installez-la.
 2. Rechargez la page (Ctrl+F5).
 
 Les cartes apparaissent ensuite dans la liste des cartes, chacune avec son éditeur visuel.
 
-Si la carte n'apparaît pas encore dans la recherche de HACS, ajoutez le dépôt à la main : menu **⋮** → **Dépôts personnalisés**, adresse `https://github.com/Marlboro62/meteo-card`, type **Tableau de bord** (Dashboard), puis cherchez **Carte Météo**.
+Si la carte n'apparaît pas encore dans la recherche du Marketplace, ajoutez le dépôt à la main : menu **⋮** → **Dépôts personnalisés**, adresse `https://github.com/Marlboro62/meteo-card`, type **Tableau de bord** (Dashboard), puis cherchez **Carte Météo**.
 
 ### Manuellement
 
@@ -243,17 +242,17 @@ Les cartes affichent les données d'intégrations Home Assistant : installez cel
 | --- | --- | --- | --- |
 | **Météo-France** | Intégration officielle : **Paramètres › Appareils et services › Ajouter une intégration** | Météo, Vent et ciel | Prévisions, vigilance du département, pluie dans l'heure, nuages, UV (toute autre entité `weather` fonctionne aussi, sans vigilance ni pluie dans l'heure) |
 | **Environnement Canada** | Intégration officielle : **Paramètres › Appareils et services › Ajouter une intégration** | Météo | Météo et **alertes** du lieu (avertissements, veilles, avis, bulletins) |
-| **Atmo France** | HACS : [sebcaps/atmofrance](https://github.com/sebcaps/atmofrance) | Air, pollens et eau ; Soleil et lune (pollens) | Qualité de l'air (indice Atmo et polluants) et **pollens par plante** (remplace l'intégration Pollens, archivée) ; demande un compte gratuit, à créer sur [admindata.atmo-france.org/inscription-api](https://admindata.atmo-france.org/inscription-api) |
-| **VigiEau** | HACS : [kamaradclimber/vigieau](https://github.com/kamaradclimber/vigieau) | Air, pollens et eau | Vigilance sécheresse par type d'eau et usages autorisés ou interdits |
-| **Blitzortung.org Lightning Detector** | HACS : [mrk-its/homeassistant-blitzortung](https://github.com/mrk-its/homeassistant-blitzortung) | Éclairs | Compteur, distance et direction des éclairs autour de chez vous |
-| **Pollens** ou **Pollen Information** | HACS : [chris60600/pollens-home-assistant](https://github.com/chris60600/pollens-home-assistant) (**archivée** : le RNSA ne fournit plus ses données), ou Pollen Information | Soleil et lune | Risque d'allergie et niveau par plante. Pour les pollens en France, préférez **Atmo France**, lue aussi par la carte Soleil et lune |
+| **Atmo France** | Marketplace : [sebcaps/atmofrance](https://github.com/sebcaps/atmofrance) | Air, pollens et eau ; Soleil et lune (pollens) | Qualité de l'air (indice Atmo et polluants) et **pollens par plante** (remplace l'intégration Pollens, archivée) ; demande un compte gratuit, à créer sur [admindata.atmo-france.org/inscription-api](https://admindata.atmo-france.org/inscription-api) |
+| **VigiEau** | Marketplace : [kamaradclimber/vigieau](https://github.com/kamaradclimber/vigieau) | Air, pollens et eau | Vigilance sécheresse par type d'eau et usages autorisés ou interdits |
+| **Blitzortung.org Lightning Detector** | Marketplace : [mrk-its/homeassistant-blitzortung](https://github.com/mrk-its/homeassistant-blitzortung) | Éclairs | Compteur, distance et direction des éclairs autour de chez vous |
+| **Pollens** ou **Pollen Information** | Marketplace : [chris60600/pollens-home-assistant](https://github.com/chris60600/pollens-home-assistant) (**archivée** : le RNSA ne fournit plus ses données), ou Pollen Information | Soleil et lune | Risque d'allergie et niveau par plante. Pour les pollens en France, préférez **Atmo France**, lue aussi par la carte Soleil et lune |
 | **REST** (intégration officielle, en YAML) | Fichier `packages/…yaml`, voir la carte Bolides | Bolides | Liste des bolides de l'API Fireball de la NASA, publique et sans clé |
-| **NOAA Space Weather** (facultatif) | HACS : [tcarwash/home-assistant_noaa-space-weather](https://github.com/tcarwash/home-assistant_noaa-space-weather) | Soleil et lune | Indice Kp, flux solaire, taches solaires, probabilité d'éruption (sans elle, la carte lit directement les données publiques de la NOAA) |
+| **NOAA Space Weather** (facultatif) | Marketplace : [tcarwash/home-assistant_noaa-space-weather](https://github.com/tcarwash/home-assistant_noaa-space-weather) | Soleil et lune | Indice Kp, flux solaire, taches solaires, probabilité d'éruption (sans elle, la carte lit directement les données publiques de la NOAA) |
 | **Aurora** (facultatif) | Intégration officielle : **Paramètres › Appareils et services › Ajouter une intégration** | Soleil et lune | Probabilité d'aurore à votre position (modèle OVATION de la NOAA) |
-| **RTE EcoWatt** ou **MyElectricalData** (export Home Assistant) | HACS : [kamaradclimber/rte-ecowatt](https://github.com/kamaradclimber/rte-ecowatt), niveau par jour (compte RTE gratuit) ; ou client MyElectricalData : capteurs `ecowatt_j0` à `ecowatt_j2`, heure par heure | EcoWatt | Signal EcoWatt de RTE pour aujourd'hui, demain et après-demain |
-| **Vigicrues** (facultatif) | HACS : [julcollas/hass-vigicrues](https://github.com/julcollas/hass-vigicrues) | Crues et rivières | Hauteur et débit des stations que vous choisissez (sans elle, la carte lit directement Hub'Eau, le service public des données sur l'eau) |
-| **Hub'Eau** (facultatif) | HACS : [benlepa0/hubeau-ha](https://github.com/benlepa0/hubeau-ha) | Crues et rivières | Hauteur et débit des stations que vous choisissez, y compris celles absentes de Vigicrues, avec leur historique dans Home Assistant |
-| **NASA FIRMS Wildfire Monitor** | HACS : [bangboomben/ha-nasa-firms](https://github.com/bangboomben/ha-nasa-firms), avec une clé gratuite de la NASA ([MAP_KEY](https://firms.modaps.eosdis.nasa.gov/api/map_key/)) | Feux de forêt | Feux détectés par les satellites VIIRS et MODIS dans le rayon choisi, avec leur intensité, la ville la plus proche, le vent et la direction de la fumée |
+| **RTE EcoWatt** ou **MyElectricalData** (export Home Assistant) | Marketplace : [kamaradclimber/rte-ecowatt](https://github.com/kamaradclimber/rte-ecowatt), niveau par jour (compte RTE gratuit) ; ou client MyElectricalData : capteurs `ecowatt_j0` à `ecowatt_j2`, heure par heure | EcoWatt | Signal EcoWatt de RTE pour aujourd'hui, demain et après-demain |
+| **Vigicrues** (facultatif) | Marketplace : [julcollas/hass-vigicrues](https://github.com/julcollas/hass-vigicrues) | Crues et rivières | Hauteur et débit des stations que vous choisissez (sans elle, la carte lit directement Hub'Eau, le service public des données sur l'eau) |
+| **Hub'Eau** (facultatif) | Marketplace : [benlepa0/hubeau-ha](https://github.com/benlepa0/hubeau-ha) | Crues et rivières | Hauteur et débit des stations que vous choisissez, y compris celles absentes de Vigicrues, avec leur historique dans Home Assistant |
+| **NASA FIRMS Wildfire Monitor** | Marketplace : [bangboomben/ha-nasa-firms](https://github.com/bangboomben/ha-nasa-firms), avec une clé gratuite de la NASA ([MAP_KEY](https://firms.modaps.eosdis.nasa.gov/api/map_key/)) | Feux de forêt | Feux détectés par les satellites VIIRS et MODIS dans le rayon choisi, avec leur intensité, la ville la plus proche, le vent et la direction de la fumée |
 | **USGS Earthquake Hazards Program** ou **GDACS** (facultatif) | Intégrations officielles | Séismes | Séismes autour de chez vous (sans elles, la carte lit directement les flux publics de l'EMSC et de l'USGS) |
 | **Compteur de services publics** (`utility_meter`) | Intégration officielle : **Paramètres › Appareils et services › Entrées** | Éclairs (facultatif) | Total des éclairs du mois, à partir du compteur Blitzortung |
 
@@ -494,7 +493,7 @@ Le signal **EcoWatt** de RTE prévient des tensions sur le réseau électrique e
 - **Heures de production décarbonée** (vert foncé) : les meilleurs moments pour lancer les gros appareils.
 - **Message de RTE** quand il y en a un.
 
-Les capteurs `sensor.myelectricaldata_ecowatt_j0`, `_j1` et `_j2` de l'export Home Assistant de MyElectricalData sont trouvés tout seuls, comme le capteur `sensor.linky_tic_ecowatt_aujourd_hui` de l'app Linky TIC (aujourd'hui, demain et après-demain heure par heure, lus dans son attribut `jours`) ; l'intégration RTE EcoWatt (HACS) donne le niveau par jour, sans la frise horaire.
+Les capteurs `sensor.myelectricaldata_ecowatt_j0`, `_j1` et `_j2` de l'export Home Assistant de MyElectricalData sont trouvés tout seuls, comme le capteur `sensor.linky_tic_ecowatt_aujourd_hui` de l'app Linky TIC (aujourd'hui, demain et après-demain heure par heure, lus dans son attribut `jours`) ; l'intégration RTE EcoWatt (Marketplace) donne le niveau par jour, sans la frise horaire.
 
 | Option | Rôle | Défaut |
 | --- | --- | --- |
@@ -555,7 +554,7 @@ type: custom:meteo-crues-card
 radius: 25          # stations à moins de 25 km de chez vous
 ```
 
-**Rien à installer** : la carte trouve les stations de mesure autour de chez vous et lit leurs mesures sur **Hub'Eau** (service public des données sur l'eau, sans clé), toutes les 30 minutes. Avec l'intégration **Vigicrues** ou **Hub'Eau** ([hubeau-ha](https://github.com/benlepa0/hubeau-ha), HACS), elle affiche plutôt les stations que vous y avez choisies, avec leur historique dans Home Assistant. Les deux intégrations peuvent être utilisées ensemble.
+**Rien à installer** : la carte trouve les stations de mesure autour de chez vous et lit leurs mesures sur **Hub'Eau** (service public des données sur l'eau, sans clé), toutes les 30 minutes. Avec l'intégration **Vigicrues** ou **Hub'Eau** ([hubeau-ha](https://github.com/benlepa0/hubeau-ha), Marketplace), elle affiche plutôt les stations que vous y avez choisies, avec leur historique dans Home Assistant. Les deux intégrations peuvent être utilisées ensemble.
 
 - **Vigilance crues** du département (Météo-France, alimentée par Vigicrues) et **pluie-inondation**, si l'intégration Météo-France est installée.
 - **Stations de mesure** : la rivière et le lieu, la distance et la direction, la **hauteur d'eau** avec une **courbe des dernières 24 h** et sa variation (« +62 cm en 24 h »), et le **débit**. Couleur de la tendance : rouge en forte hausse (50 cm ou plus en 24 h), orange en hausse, vert stable, bleu en baisse.
@@ -585,7 +584,7 @@ Cette carte a besoin de l'intégration **NASA FIRMS Wildfire Monitor** et d'une 
 **Installation**
 
 1. **Clé gratuite (MAP_KEY)** : sur [firms.modaps.eosdis.nasa.gov/api/map_key](https://firms.modaps.eosdis.nasa.gov/api/map_key/), cliquez sur **Get MAP_KEY** et saisissez votre adresse e-mail. La clé (32 caractères) arrive par e-mail en quelques minutes. Elle est personnelle : ne la publiez pas ; l'intégration la garde cachée.
-2. **Intégration** : dans HACS, cherchez **NASA FIRMS Wildfire Monitor** ([bangboomben/ha-nasa-firms](https://github.com/bangboomben/ha-nasa-firms)), installez-la, puis redémarrez Home Assistant.
+2. **Intégration** : dans le Marketplace, cherchez **NASA FIRMS Wildfire Monitor** ([bangboomben/ha-nasa-firms](https://github.com/bangboomben/ha-nasa-firms)), installez-la, puis redémarrez Home Assistant.
 3. **Configuration** : **Paramètres › Appareils et services › Ajouter une intégration › NASA FIRMS**. Collez la clé, placez le point sur votre maison et choisissez le rayon (500 km au plus).
 4. **Satellites et filtres** (bouton **Configurer** de l'intégration) :
 
@@ -787,7 +786,7 @@ stations:
 
 **Rien à installer pour les prévisions** : la carte lit [Open-Meteo](https://open-meteo.com/) depuis le navigateur (gratuit, sans clé, modèles Météo-France AROME et ARPEGE puis ECMWF), à l'altitude de chaque station, toutes les 30 minutes. La hauteur de neige au sol est **estimée par le modèle**, ce n'est pas une mesure de station.
 
-**Risque d'avalanche** : installez l'intégration [ha-serac](https://github.com/atacamalabs/ha-serac) (HACS), qui lit le bulletin d'estimation du risque d'avalanche (BERA) de Météo-France par massif ; elle demande un jeton gratuit du [portail des API de Météo-France](https://portail-api.meteofrance.fr/). Dans la carte, choisissez pour la station l'un des capteurs du massif (par exemple `…_avalanche_risk_today`) : la carte retrouve les autres. Avec une seule station et un seul massif, elle le trouve toute seule.
+**Risque d'avalanche** : installez l'intégration [ha-serac](https://github.com/atacamalabs/ha-serac) (Marketplace), qui lit le bulletin d'estimation du risque d'avalanche (BERA) de Météo-France par massif ; elle demande un jeton gratuit du [portail des API de Météo-France](https://portail-api.meteofrance.fr/). Dans la carte, choisissez pour la station l'un des capteurs du massif (par exemple `…_avalanche_risk_today`) : la carte retrouve les autres. Avec une seule station et un seul massif, elle le trouve toute seule.
 
 | Option | Rôle | Défaut |
 | --- | --- | --- |
@@ -823,14 +822,14 @@ Ces deux photos, recadrées et détourées, sont fournies dans le dossier [`phot
 
 ## Nom du projet et forks
 
-Ce dépôt est la seule source officielle de **Carte Météo** (releases, HACS, support),
+Ce dépôt est la seule source officielle de **Carte Météo** (releases, Marketplace, support),
 maintenu par [Marlboro62](https://github.com/Marlboro62).
 
 La licence AGPL-3.0 autorise à copier, modifier et redistribuer le code, à condition de rester sous AGPL-3.0, de publier le code source de la version modifiée (y compris pour un service accessible par le réseau) et de conserver les mentions de copyright. Si vous publiez une version modifiée :
 
 - gardez les mentions de copyright du fichier [`LICENSE`](https://github.com/Marlboro62/meteo-card/blob/main/LICENSE) (© Marlboro62) ;
 - **donnez-lui un autre nom** et d'autres types de carte (`custom:meteo-card` et `custom:meteo-…-card` sont ceux de ce dépôt) :
-  Home Assistant ne peut pas charger deux cartes du même type, et personne ne doit confondre les deux versions dans HACS ;
+  Home Assistant ne peut pas charger deux cartes du même type, et personne ne doit confondre les deux versions dans le Marketplace ;
 - ne la présentez pas comme la version officielle et n'orientez pas vers ce dépôt les demandes
   de support qui concernent votre version.
 

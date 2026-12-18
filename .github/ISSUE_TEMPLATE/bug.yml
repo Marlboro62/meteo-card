@@ -20,7 +20,7 @@ body:
     id: version
     attributes:
       label: Version
-      description: Visible dans HACS, dans la console du navigateur (F12) ou dans l'onglet Informations de l'add-on.
+      description: Visible dans le Marketplace (HACS avant la 2026.11), dans la console du navigateur (F12) ou dans l'onglet Informations de l'add-on.
       placeholder: "ex. : 3.8.0"
     validations:
       required: true
