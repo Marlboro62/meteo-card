@@ -29,7 +29,7 @@
  */
 
 (() => {
-const CARD_VERSION = "4.0.1";
+const CARD_VERSION = "4.0.2";
 
 /* ------------------------------------------------------------- affichage */
 
@@ -3182,7 +3182,7 @@ class MeteoCruesCard extends MeteoBase {
 const ECOWATT_DEFAULTS = { title: "EcoWatt", show_map: true, show_home: false, theme: "v2" };
 /** Signal horaire de RTE : 0 production décarbonée, 1 pas d'alerte, 2 système tendu, 3 coupures possibles. */
 const EW_HOUR = [["Production décarbonée", "#2fbf8f"], ["Pas d'alerte", "#5fcf8a"], ["Système électrique tendu", "#ff8c33"], ["Coupures possibles", "#ee4a4a"]];
-const EW_DAY = { 1: ["Pas d'alerte", "#5fcf8a", "mdi:check-circle"], 2: ["Système électrique tendu", "#ff8c33", "mdi:alert"], 3: ["Coupures possibles", "#ee4a4a", "mdi:alert-octagon"] };
+const EW_DAY = { 0: ["Production décarbonée", "#2fbf8f", "mdi:leaf-circle"], 1: ["Pas d'alerte", "#5fcf8a", "mdi:check-circle"], 2: ["Système électrique tendu", "#ff8c33", "mdi:alert"], 3: ["Coupures possibles", "#ee4a4a", "mdi:alert-octagon"] };
 /** Contour simplifié de la France métropolitaine et de la Corse (longitude, latitude). */
 const FRANCE = [[[2.54, 51.09], [3.15, 50.79], [4.23, 49.96], [4.87, 50.15], [5.47, 49.5], [6.36, 49.46], [7.6, 49.08], [8.23, 48.97], [7.6, 48.1], [7.59, 47.58],
   [6.95, 47.45], [6.1, 46.6], [6.13, 46.14], [6.79, 45.78], [7.04, 45.0], [6.63, 44.37], [7.53, 43.78], [6.6, 43.15], [5.0, 43.35], [4.2, 43.45], [3.1, 43.0],
